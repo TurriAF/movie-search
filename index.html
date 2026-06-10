@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Search</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>🎬 Movie Search</h1>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Buscar película...">
+      <button id="searchBtn">Buscar</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 id="sectionTitle">Películas populares</h2>
+    <div id="moviesGrid" class="movies-grid"></div>
+  </main>
+  <div id="modal" class="modal hidden">
+  <div class="modal-overlay"></div>
+  <div class="modal-content">
+    <button id="modalClose">✕</button>
+    <img id="modalPoster" src="" alt="">
+    <div class="modal-info">
+      <h2 id="modalTitle"></h2>
+      <p id="modalDate"></p>
+      <p id="modalRating"></p>
+      <p id="modalOverview"></p>
+    </div>
+  </div>
+</div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
