@@ -9,16 +9,22 @@
 <body>
 
   <header>
-    <h1>🎬 Movie Search</h1>
+    <a href="index.html">
+      <h1>Movie Search</h1>
+    </a>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Buscar película...">
       <button id="searchBtn">Buscar</button>
     </div>
+    <button id="favBtn">❤️ Favoritos</button>
   </header>
 
   <main>
     <h2 id="sectionTitle">Películas populares</h2>
     <div id="moviesGrid" class="movies-grid"></div>
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+    </div>
   </main>
   <div id="modal" class="modal hidden">
   <div class="modal-overlay"></div>

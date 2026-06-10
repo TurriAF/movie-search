@@ -4,35 +4,60 @@ const IMG_URL = 'https://image.tmdb.org/t/p/w500';
 
 const moviesGrid = document.getElementById('moviesGrid');
 const sectionTitle = document.getElementById('sectionTitle');
+const loader = document.getElementById('loader');
+const favBtn = document.getElementById('favBtn');
+let mostrandoFavoritos = false;
 
 async function getPopulares() {
+  loader.classList.remove('hidden');
   const respuesta = await fetch(`${BASE_URL}/movie/popular?api_key=${API_KEY}&language=es-ES`);
   const datos = await respuesta.json();
-  mostrarPeliculas(datos.results);
   sectionTitle.textContent = 'Películas populares';
+  mostrarPeliculas(datos.results);
+  loader.classList.add('hidden');
 }
 
-function mostrarPeliculas(peliculas) {
+function mostrarPeliculas(peliculas, query) {
   moviesGrid.innerHTML = '';
 
-  peliculas.forEach(pelicula => {
-    const card = document.createElement('div');
-    card.classList.add('movie-card');
-
-    const poster = pelicula.poster_path
-      ? `<img src="${IMG_URL}${pelicula.poster_path}" alt="${pelicula.title}">`
-      : `<div class="no-poster">🎬</div>`;
-
-    card.innerHTML = `
-      ${poster}
-      <div class="movie-info">
-        <div class="movie-title">${pelicula.title}</div>
-        <div class="movie-rating">⭐ ${pelicula.vote_average.toFixed(1)}</div>
+  if (peliculas.length === 0) {
+    moviesGrid.innerHTML = `
+      <div class="no-results">
+        <p>No se encontraron películas para "<strong>${query}</strong>"</p>
       </div>
     `;
-    card.addEventListener('click', () => abrirModal(pelicula));
-    moviesGrid.appendChild(card);
+    return;
+  }
+
+peliculas.forEach(pelicula => {
+  const card = document.createElement('div');
+  card.classList.add('movie-card');
+
+  const favoritos = getFavoritos();
+  const esFavorito = favoritos.some(f => f.id === pelicula.id);
+
+  const poster = pelicula.poster_path
+    ? `<img src="${IMG_URL}${pelicula.poster_path}" alt="${pelicula.title}">`
+    : `<div class="no-poster">🎬</div>`;
+
+  card.innerHTML = `
+    ${poster}
+    <div class="movie-info">
+      <div class="movie-title">${pelicula.title}</div>
+      <div class="movie-rating">⭐ ${pelicula.vote_average.toFixed(1)}</div>
+    </div>
+    <button class="fav-btn ${esFavorito ? 'active' : ''}">❤️</button>
+  `;
+
+  card.querySelector('.fav-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleFavorito(pelicula);
+    e.target.classList.toggle('active');
   });
+
+  card.addEventListener('click', () => abrirModal(pelicula));
+  moviesGrid.appendChild(card);
+});
 }
 
 
@@ -40,10 +65,12 @@ const searchInput = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
 
 async function buscarPeliculas(query) {
+  loader.classList.remove('hidden');
   const respuesta = await fetch(`${BASE_URL}/search/movie?api_key=${API_KEY}&language=es-ES&query=${query}`);
   const datos = await respuesta.json();
-  mostrarPeliculas(datos.results);
-  sectionTitle.textContent = `Resultados de: ${query}`;
+  sectionTitle.textContent = `Resultados de ${query}`;
+  mostrarPeliculas(datos.results, query);;
+  loader.classList.add('hidden');
 }
 
 searchBtn.addEventListener('click', () => {
@@ -77,6 +104,37 @@ modal.querySelector('.modal-overlay').addEventListener('click', () => modal.clas
 
 searchInput.addEventListener('input', () => {
   if (searchInput.value.trim() === '') {
+    getPopulares();
+  }
+});
+
+function getFavoritos() {
+  return JSON.parse(localStorage.getItem('favoritos')) || [];
+}
+
+function toggleFavorito(pelicula) {
+  const favoritos = getFavoritos();
+  const index = favoritos.findIndex(f => f.id === pelicula.id);
+
+  if (index === -1) {
+    favoritos.push(pelicula);
+  } else {
+    favoritos.splice(index, 1);
+  }
+
+  localStorage.setItem('favoritos', JSON.stringify(favoritos));
+}
+
+favBtn.addEventListener('click', () => {
+  mostrandoFavoritos = !mostrandoFavoritos;
+
+  if (mostrandoFavoritos) {
+    const favoritos = getFavoritos();
+    sectionTitle.textContent = `Mis favoritos (${favoritos.length})`;
+    mostrarPeliculas(favoritos, '');
+    favBtn.classList.add('active');
+  } else {
+    favBtn.classList.remove('active');
     getPopulares();
   }
 });
