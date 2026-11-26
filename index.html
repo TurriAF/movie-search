@@ -1,45 +1,79 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie Search</title>
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Butaca · Buscador de películas</title>
+    <meta name="description" content="Butaca: busca películas, filtra por género y año, mira el tráiler y descubre en qué plataforma verlas en España. Hecho con JavaScript y la API de TMDB." />
+    <meta name="theme-color" content="#120a0b" />
+    <meta property="og:title" content="Butaca · Buscador de películas" />
+    <meta property="og:description" content="Busca películas, mira el tráiler y descubre dónde verlas en España." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://api.themoviedb.org" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <script>
+      // Tema guardado (antes de pintar, para evitar parpadeos)
+      try { const t = localStorage.getItem('butaca:tema'); if (t) document.documentElement.dataset.theme = t } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#resultados">Saltar a los resultados</a>
+    <div class="grain" aria-hidden="true"></div>
 
-  <header>
-    <a href="index.html">
-      <h1>Movie Search</h1>
-    </a>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Buscar película...">
-      <button id="searchBtn">Buscar</button>
-    </div>
-    <button id="favBtn">❤️ Favoritos</button>
-  </header>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Butaca, ir al inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Butaca</span>
+      </a>
+      <form class="search" role="search" id="searchForm">
+        <label class="sr-only" for="q">Buscar película</label>
+        <span class="search-ico" aria-hidden="true"></span>
+        <input id="q" name="q" type="search" placeholder="Busca una película…" autocomplete="off" enterkeyhint="search" maxlength="100" />
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </form>
+      <nav class="top-actions" aria-label="Accesos">
+        <button class="pill" id="favBtn" type="button" aria-pressed="false">
+          <span class="pill-ico" aria-hidden="true"></span><span class="pill-txt">Favoritas</span>
+          <span class="badge" id="favCount">0</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro"></button>
+      </nav>
+    </header>
 
-  <main>
-    <h2 id="sectionTitle">Películas populares</h2>
-    <div id="moviesGrid" class="movies-grid"></div>
-    <div id="loader" class="loader hidden">
-      <div class="spinner"></div>
-    </div>
-  </main>
-  <div id="modal" class="modal hidden">
-  <div class="modal-overlay"></div>
-  <div class="modal-content">
-    <button id="modalClose">✕</button>
-    <img id="modalPoster" src="" alt="">
-    <div class="modal-info">
-      <h2 id="modalTitle"></h2>
-      <p id="modalDate"></p>
-      <p id="modalRating"></p>
-      <p id="modalOverview"></p>
-    </div>
-  </div>
-</div>
+    <main id="main">
+      <section class="hero" id="hero" aria-label="Tendencia de la semana"></section>
+      <section class="rail-wrap" id="rail" aria-label="Tendencias de la semana"></section>
 
-  <script src="js/app.js"></script>
-</body>
+      <section class="browse" aria-labelledby="listTitle">
+        <div class="browse-head">
+          <div>
+            <h2 id="listTitle" class="list-title">Descubrir</h2>
+            <p id="listMeta" class="list-meta" aria-live="polite"></p>
+          </div>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Géneros"></div>
+        <div id="resultados" class="grid" tabindex="-1"></div>
+        <div class="more" id="more"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>Butaca</strong> · hecho con JavaScript (sin frameworks) por
+        <a href="https://davidaguilar.netlify.app" rel="noopener">David Aguilar</a> ·
+        <a href="https://github.com/TurriAF/movie-search" rel="noopener">código en GitHub</a>
+      </p>
+      <p class="tmdb">
+        <a class="tmdb-logo" href="https://www.themoviedb.org/" rel="noopener">TMDB</a>
+        Este producto usa la API de TMDB, pero no está respaldado ni certificado por TMDB.
+      </p>
+    </footer>
+
+    <dialog class="detail" id="detail" aria-labelledby="detailTitle"></dialog>
+
+    <noscript><p class="noscript">Butaca necesita JavaScript para funcionar.</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
