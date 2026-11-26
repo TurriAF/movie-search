@@ -1,0 +1,49 @@
+/* Paleta "sala de cine": terciopelo oscuro + luz ámbar de proyector */
+:root {
+  --bg: #120a0b;
+  --bg-2: #1a0f10;
+  --surface: #221517;
+  --surface-2: #2e1d1f;
+  --line: rgba(255, 236, 220, 0.09);
+  --line-2: rgba(255, 236, 220, 0.16);
+  --text: #f6eee6;
+  --muted: #bba9a2;
+  --accent: #f5b544; /* ámbar */
+  --accent-ink: #1d1006;
+  --velvet: #c4303b; /* rojo butaca */
+  --good: #6fd08c;
+  --mid: #f5b544;
+  --bad: #ef6b6b;
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  --glow: 0 0 0 1px rgba(245, 181, 68, 0.35), 0 18px 50px -18px rgba(245, 181, 68, 0.45);
+  --overlay: rgba(10, 5, 6, 0.72);
+
+  --display: 'Big Shoulders Display Variable', 'Arial Narrow', Impact, sans-serif;
+  --sans: 'DM Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --r: 12px;
+  --r-lg: 20px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1320px;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f7f1ea;
+  --bg-2: #efe6dc;
+  --surface: #ffffff;
+  --surface-2: #f3ebe3;
+  --line: rgba(60, 25, 20, 0.1);
+  --line-2: rgba(60, 25, 20, 0.18);
+  --text: #23130f;
+  --muted: #6c5a53;
+  --accent: #b5670a;
+  --accent-ink: #ffffff;
+  --velvet: #a3222c;
+  --good: #1f8a45;
+  --mid: #a76200;
+  --bad: #c0392b;
+  --shadow: 0 20px 50px -24px rgba(60, 25, 20, 0.35);
+  --glow: 0 0 0 1px rgba(181, 103, 10, 0.35), 0 18px 40px -20px rgba(181, 103, 10, 0.45);
+  --overlay: rgba(35, 19, 15, 0.55);
+  color-scheme: light;
+}
